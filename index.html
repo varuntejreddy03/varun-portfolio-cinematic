@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Varun Tej Reddy — Full Stack Developer</title><meta name="description" content="Varun Tej Reddy, Full Stack Developer in Hyderabad. Live client websites, FlyMeds, React, TypeScript, Node, PostgreSQL.">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo400.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo500.ttf) format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo600.ttf) format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jetbrainsmono-normal-400.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{--stage:#0e0904;--gold:#e7bd64;--deep:#a56e36;--hi:#f7e6c4;--text:#f5f4f7;--muted:rgba(245,244,247,.62);--u:min(100vw/1440,100vh/900)}
+*{margin:0;box-sizing:border-box}html{background:var(--stage)}body{font-family:Archivo,system-ui,sans-serif;background:var(--stage);color:var(--text);overflow-x:clip}
+#track{height:calc(18*.22*100vh + 100vh)}
+#stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 85% 40%,#1d1206 0%,var(--stage) 55%)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(14,9,4,.88) 0%,rgba(14,9,4,.55) 38%,transparent 62%)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+nav{position:absolute;top:0;left:0;right:0;height:calc(92*var(--u));min-height:64px;display:flex;align-items:center;gap:calc(48*var(--u));padding:0 calc(71*var(--u));z-index:5}
+.logo{display:flex;align-items:center;gap:12px;white-space:nowrap;font-weight:600;letter-spacing:.02em;font-size:17px}
+.logo svg{width:26px;height:26px}
+nav .links{display:flex;gap:34px;margin-left:auto}
+nav a{color:var(--text);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;min-height:44px;display:grid;place-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 24px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;min-height:48px}
+.pill.solid{background:#fff;color:#171208}.pill.dark{background:rgba(40,36,32,.82);color:var(--text);border:1px solid rgba(245,244,247,.14)}
+.pill .disc{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4d898,#c8913f);color:#171208;display:grid;place-items:center;font-size:15px}
+.block{position:absolute;z-index:4;left:calc(71*var(--u));max-width:calc(560*var(--u));will-change:transform,opacity}
+#hero{top:50%;transform:translateY(-68%)}
+#secB{top:50%;transform:translateY(-30%);opacity:0}
+#secC{left:50%;top:auto;bottom:9vh;transform:translateX(-50%);text-align:center;max-width:760px;width:92vw;opacity:0}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--hi)}
+#secC .eyebrow{justify-content:center}
+.eyebrow i{width:14px;height:14px;border:2px solid var(--gold);border-radius:50%;display:inline-block}
+h1{font-size:calc(64*var(--u));font-weight:500;letter-spacing:-.022em;line-height:1.06;margin:22px 0 20px}
+h2{font-size:calc(46*var(--u));font-weight:500;letter-spacing:-.022em;line-height:1.1;margin:20px 0 18px}
+h1 em,h2 em{font-style:normal;color:var(--gold)}
+p{color:var(--muted);font-size:calc(19*var(--u));line-height:1.55;max-width:34em}
+.btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+#dash{position:absolute;z-index:4;left:50%;bottom:4vh;width:min(1262px,94vw);transform:translate(-50%,120%);background:#151210;border:1px solid rgba(231,189,100,.22);border-radius:16px;padding:22px;box-shadow:0 40px 120px rgba(0,0,0,.65);will-change:transform,opacity;opacity:0}
+#dash .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+#dash .top b{font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+#dash .live{color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:12px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px}
+.card{background:#1c1712;border:1px solid rgba(245,244,247,.08);border-radius:12px;overflow:hidden}
+.card img{width:100%;height:170px;object-fit:cover;object-position:top;display:block}
+.card .cap{padding:12px 14px}.card .cap b{display:block;font-size:15px}.card .cap span{color:var(--muted);font-size:13px;line-height:1.45}
+.skills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.skills span{border:1px solid rgba(231,189,100,.35);color:var(--hi);border-radius:999px;padding:7px 13px;font-size:12.5px}
+#cue{position:absolute;left:calc(71*var(--u));bottom:34px;z-index:4;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+#cue b{color:var(--gold);font-weight:400}
+@media(max-width:820px){:root{--u:100vw/430}nav{padding:0 22px}nav .links{display:none}.logo{font-size:15px}nav .pill{padding:11px 16px}
+.block{left:22px;right:22px;max-width:none}
+#hero{top:auto;bottom:12vh;transform:none}#secB{top:auto;bottom:12vh;transform:none}
+h1{font-size:42px}h2{font-size:34px}p{font-size:16.5px}
+.grid{grid-template-columns:1fr 1fr}.card:first-child{grid-column:1/-1}.card img{height:120px}.card:first-child img{height:150px}
+#dash{bottom:2vh;padding:16px;max-height:88svh;overflow:auto}#cue{left:22px;bottom:22px}}
+@media(prefers-reduced-motion:reduce){#track{height:auto}#stage{position:relative;height:auto;min-height:100svh}canvas{display:none}.block,#dash{position:relative;left:auto;top:auto;bottom:auto;transform:none!important;opacity:1!important;margin:40px 22px;width:auto}#secC{text-align:left}#secC .eyebrow{justify-content:flex-start}}
+</style></head><body>
+<div id="track"></div>
+<div id="stage">
+<canvas id="cv"></canvas><div class="scrim"></div><div class="grain"></div>
+<nav><div class="logo"><svg viewBox="0 0 24 24"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4d898"/><stop offset="1" stop-color="#c8913f"/></linearGradient></defs><path d="M4 20 L10 4 h3 L7 20Z M11 20 L17 4 h3 L14 20Z" fill="url(#g)"/></svg>Varun Tej Reddy</div>
+<div class="links"><a href="#work">Work</a><a href="https://varuntej.in/resume">Resume</a><a href="https://github.com/varuntejreddy03">GitHub</a></div>
+<a class="pill dark" href="mailto:varuntejreddy03@gmail.com">Get in touch</a></nav>
+
+<section class="block" id="hero">
+<div class="eyebrow"><i></i>Full Stack Developer · Hyderabad</div>
+<h1 data-scramble>I build websites<br>businesses <em>run on.</em></h1>
+<p>Live client websites with custom domains, WhatsApp ordering and payments — designed, built and deployed end to end at StaffArc.</p>
+<div class="btns"><a class="pill solid" href="#work">See my work <span class="disc">+</span></a><a class="pill dark" href="https://varuntej.in/resume">Resume</a></div>
+</section>
+
+<section class="block" id="secB">
+<div class="eyebrow"><i></i>How I work</div>
+<h2 data-scramble>One developer.<br>Design to <em>deployment.</em></h2>
+<p>Requirements, design, React and TypeScript build, domain and go-live — then feedback iterations with the client until it ships right.</p>
+</section>
+
+<section class="block" id="secC">
+<div class="eyebrow"><i></i>Selected work</div>
+<h2 data-scramble>Real sites. Real businesses.<br><em>Live today.</em></h2>
+</section>
+
+<section id="dash">
+<div class="top"><b>Live work</b><span class="live">● deployed · custom domains</span></div>
+<div class="grid" id="work">
+<div class="card"><img src="img/flymeds-desktop.jpg" alt="FlyMeds pharmacy platform"><div class="cap"><b>FlyMeds</b><span>Pharmacy platform — Next.js, Node, PostgreSQL, Prisma.</span></div></div>
+<div class="card"><img src="img/novasitara-desktop.jpg" alt="Client website"><div class="cap"><b>Client websites</b><span>StaffArc / WebMark sites, live on client domains.</span></div></div>
+<div class="card"><img src="img/driveshine-desktop.jpg" alt="Drive Shine app"><div class="cap"><b>Drive Shine</b><span>React, TypeScript, offline-first IndexedDB.</span></div></div>
+</div>
+<div class="skills"><span>React</span><span>TypeScript</span><span>Next.js</span><span>Node.js</span><span>PostgreSQL</span><span>Tailwind</span><span>Vercel</span><span>Cloudflare</span></div>
+<div class="btns"><a class="pill solid" href="mailto:varuntejreddy03@gmail.com">Start a project <span class="disc">+</span></a><a class="pill dark" href="https://varuntej.in">varuntej.in</a></div>
+</section>
+<div id="cue">Scroll <b>— the story plays</b></div>
+</div>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,DPR;function rs(){DPR=Math.min(devicePixelRatio||1,1.6);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}rs();addEventListener('resize',rs);
+// seeded strands
+const N=innerWidth<820?190:320,strands=[];
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+for(let i=0;i<N;i++)strands.push({a:(rnd()*2-1),r:rnd(),ph:rnd()*6.28,fr:1.6+rnd()*2,sp:.5+rnd(),w:.55+rnd()*.9,b:.35+rnd()*.85,curl:rnd()});
+// bokeh
+const bok=[];for(let i=0;i<30;i++)bok.push({x:rnd(),y:rnd(),s:10+Math.pow(rnd(),2)*150,ph:rnd()*6.28});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+const seg=(t,a,b)=>smooth((t-a)/(b-a));
+// piecewise story time: flat where people read, steep between (craft.md)
+const MAP=[[0,0],[.16,.14],[.22,.30],[.42,.44],[.48,.60],[.66,.72],[.72,.86],[1,1]];
+function story(s){for(let i=1;i<MAP.length;i++){if(s<=MAP[i][0]){const[a,b]=MAP[i-1],[c,d]=MAP[i];return lerp(b,d,(s-a)/(c-a))}}return 1}
+let sSm=0,last=performance.now(),t0=performance.now();
+const hero=document.getElementById('hero'),secB=document.getElementById('secB'),secC=document.getElementById('secC'),dash=document.getElementById('dash'),cue=document.getElementById('cue');
+function setBlock(el,inA,inB,outA,outB,t,base){const o=seg(t,inA,inB)*(1-seg(t,outA,outB));el.style.opacity=o;const y=(1-seg(t,inA,inB))*46-seg(t,outA,outB)*H*.55;el.style.transform=base+' translateY('+y+'px)';return o}
+let scrambled={};
+function scramble(el){if(scrambled[el.id]||reduced)return;scrambled[el.id]=1;const orig=el.innerHTML;const text=el.textContent;let f=0;const iv=setInterval(()=>{f++;el.textContent=text.split('').map((c,i)=>c===' '||i<f*2?c:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'[Math.floor(Math.random()*52)]).join('');if(f*2>text.length){clearInterval(iv);el.innerHTML=orig}},28)}
+function draw(now){
+ const dt=Math.min(50,now-last);last=now;
+ const max=document.documentElement.scrollHeight-innerHeight;
+ const goal=max>0?scrollY/max:0;
+ sSm=reduced?goal:goal+(sSm-goal)*Math.exp(-dt/150);
+ const t=story(clamp(sSm,0,1)),time=(now-t0)/1000;
+ const intro=reduced?1:clamp(time/2.1,0,1);
+ ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+ const mob=W<820;
+ // beats
+ const push=seg(t,.14,.30);            // camera pushes to wall
+ const brush=seg(t,.30,.44);           // line splits into brush
+ const hour=seg(t,.56,.72);            // twist to hourglass
+ const iris=seg(t,.82,.92);            // collapse to iris
+ const dashT=seg(t,.88,1);
+ // bokeh (intro, fades on scroll)
+ const bokA=(reduced?0:seg(time,.9,1.8))*(1-seg(t,.02,.14));
+ if(bokA>0)for(const b of bok){const x=b.x*W,y=(b.y+Math.sin(time*.3+b.ph)*.012)*H;const g=ctx.createRadialGradient(x,y,0,x,y,b.s);g.addColorStop(0,'rgba(231,189,100,'+(.10*bokA)+')');g.addColorStop(1,'rgba(231,189,100,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,b.s,0,6.29);ctx.fill()}
+ // fibre geometry anchors morph: fan origin right -> brush node -> hourglass centre -> iris centre
+ const ox=lerp(W*1.02,lerp(W*.62,W*.5,hour),brush), oy=lerp(H*(mob?.34:.55),lerp(H*.5,H*.42,hour),brush);
+ const wallX=lerp(.47,.55,push)*W;
+ const spread=lerp(1.05,lerp(1.0,1,hour),brush)*(mob?.8:1);
+ const len=(mob?1.5:1.15)*W*intro*(1+push*.5)*(1-brush*.35);
+ for(let i=0;i<N;i++){const st=strands[i];
+  if(st.r> .3+.7*intro && t<.05) continue;
+  const ang=Math.PI+st.a*spread*.62; // fan pointing left
+  const wave=Math.sin(st.ph+time*st.sp*1.4)*(.02+push*.10+brush*.05);
+  const droop=lerp(.12,.55,brush)*(1-hour);
+  // end point per mode
+  let ex=ox+Math.cos(ang+wave)*len*(.55+st.r*.6), ey=oy+Math.sin(ang+wave)*len*.62+droop*len*.35*(st.a*.5+.5);
+  // hourglass: strands between two rings with twist
+  const ringR=Math.min(W,H)*.34, a1=st.ph, a2=st.ph+lerp(.6,2.75,hour);
+  const hx1=W*.5+Math.cos(a1)*ringR, hy1=H*.30+Math.sin(a1)*ringR*.32;
+  const hx2=W*.5+Math.cos(a2)*ringR, hy2=H*.62+Math.sin(a2)*ringR*.32;
+  // iris: radial fibres
+  const ir=lerp(6,Math.min(W,H)*.42,iris)*(.86+st.r*.24);
+  const ix=W*.5+Math.cos(st.ph)*ir, iy=H*.40+Math.sin(st.ph)*ir;
+  // control point (trumpet neck at node for brush)
+  let cx=lerp(ox,ex,.42), cy=lerp(oy,ey,.42)+Math.sin(st.ph+time*st.sp)*14+st.a*H*.16*(1-hour)*(1-iris);
+  let sx=ox, sy=oy;
+  if(hour>0){sx=lerp(sx,hx1,hour);sy=lerp(sy,hy1,hour);ex=lerp(ex,hx2,hour);ey=lerp(ey,hy2,hour);cx=lerp(cx,W*.5+Math.cos(a1+1.2)*ringR*.55,hour);cy=lerp(cy,H*.46,hour)}
+  if(iris>0){sx=lerp(sx,W*.5,iris);sy=lerp(sy,H*.40,iris);ex=lerp(ex,ix,iris);ey=lerp(ey,iy,iris);cx=lerp(cx,(sx+ex)/2,iris);cy=lerp(cy,(sy+ey)/2,iris)}
+  // particle wall: strands left of wall dim (ragged per-strand edge)
+  const wallDim=1-seg(t,.0,.02)*0; // wall forms in intro settle
+  const alpha=st.b*(.10+.34*intro)*(1-dashT*.55)*(1-hour*.45)*(1-brush*.55);
+  const grad=ctx.createLinearGradient(sx,sy,ex,ey);
+  grad.addColorStop(0,'rgba(247,230,196,'+alpha+')');
+  grad.addColorStop(.55,'rgba(231,189,100,'+(alpha*.75)+')');
+  grad.addColorStop(1,'rgba(165,110,54,0)');
+  ctx.strokeStyle=grad;ctx.lineWidth=st.w*(1+push*.8);
+  ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(cx,cy,ex,ey);ctx.stroke();
+  // wall bead where strand crosses wallX (hero beat)
+  if(t<.34&&intro>.8){const tt=clamp((ox-wallX)/(ox-ex||1),0,1);const bx=lerp(ox,ex,tt),by=lerp(oy,ey,tt)+Math.sin(st.ph)*6;
+   const ba=(.10+.55*push)*(1-seg(t,.28,.34))*st.b;
+   ctx.fillStyle='rgba(247,230,196,'+ba*.8+')';ctx.beginPath();ctx.arc(bx,by,1.4+st.r*2.6+push*3,0,6.29);ctx.fill()}
+ }
+ ctx.globalCompositeOperation='source-over';
+ // text beats share same s: reverse scroll reverses cleanly
+ const mobBase=mob?'':'translateY(-68%)',mobBaseB=mob?'':'translateY(-30%)';
+ setBlock(hero,-1,0,.16,.26,t,mobBase);
+ const oB=setBlock(secB,.34,.42,.56,.64,t,mobBaseB); if(oB>.4)scramble(secB.querySelector('h2'));
+ const oC=setBlock(secC,.68,.76,.84,.90,t,'translateX(-50%)'); if(oC>.4)scramble(secC.querySelector('h2'));
+ dash.style.opacity=dashT;dash.style.transform='translate(-50%,'+lerp(120,0,dashT)+'%) perspective(1400px) rotateX('+lerp(38,0,dashT)+'deg)';
+ cue.style.opacity=1-seg(t,.02,.10);
+ requestAnimationFrame(draw);
+}
+scramble(hero.querySelector('h1'));
+requestAnimationFrame(draw);
+</script></body></html>
